@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ru" data-theme="pink">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f05b9d">
+  <meta name="description" content="PinkSasha — приватный мессенджер">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="PinkSasha">
+  <title>PinkSasha</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 00-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4a2 2 0 012-2h8a2 2 0 012 2v18l-6-4-6 4z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2V9a2 2 0 012-2z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a4 4 0 01-4 4H8l-5 3V7a4 4 0 014-4h10a4 4 0 014 4z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L8 18l-4 1 1-4z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 012 2v14a2 2 0 01-2 2h-5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4M8 22h8"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="M21 11.5L12.5 20a6 6 0 01-8.5-8.5l9-9a4 4 0 015.7 5.7l-9 9a2 2 0 01-2.9-2.9l8.5-8.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></symbol>
+    <symbol id="i-reply" viewBox="0 0 24 24"><path d="M9 17l-6-5 6-5v3c7 0 11 3 12 8-3-3-6-4-12-4z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L9 15M22 2l-8 20-5-7-7-5z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.6v.2h-4V21a1.7 1.7 0 00-1-1.6 1.7 1.7 0 00-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 00.3-1.9A1.7 1.7 0 003 14H2.8v-4H3a1.7 1.7 0 001.6-1 1.7 1.7 0 00-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 009 4.6 1.7 1.7 0 0010 3v-.2h4V3a1.7 1.7 0 001 1.6 1.7 1.7 0 001.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 00-.3 1.9 1.7 1.7 0 001.6 1h.2v4H21a1.7 1.7 0 00-1.6 1z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 10v7M14 10v7"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 20a6 6 0 0112 0M15 15a5 5 0 016 5"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></symbol>
+  </svg>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <main class="page">
+    <section id="authScreen" class="auth-shell">
+      <div class="auth-visual" aria-hidden="true">
+        <span class="auth-orbit orbit-one"></span>
+        <span class="auth-orbit orbit-two"></span>
+        <div class="auth-monogram">PS</div>
+      </div>
+      <div class="auth-card">
+        <div class="brand-block">
+          <span class="brand-word">PinkSasha</span>
+          <span class="brand-caption">private messenger</span>
+        </div>
+        <h1>Рады видеть вас</h1>
+        <p class="muted">Войдите или создайте личный аккаунт.</p>
+        <div class="tabs" role="tablist" aria-label="Авторизация">
+          <button id="loginTab" class="tab active" type="button" role="tab">Войти</button>
+          <button id="registerTab" class="tab" type="button" role="tab">Регистрация</button>
+        </div>
+        <form id="authForm" novalidate>
+          <label class="field"><span>Имя</span>
+            <input id="authUsername" minlength="3" maxlength="30" autocomplete="username" placeholder="Ваше имя" required>
+          </label>
+          <label class="field"><span>Пароль</span>
+            <input id="authPassword" type="password" minlength="6" maxlength="100" autocomplete="current-password" placeholder="Минимум 6 символов" required>
+          </label>
+          <button id="authSubmit" class="primary large" type="submit">Войти</button>
+        </form>
+        <p id="authStatus" class="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="appScreen" class="app-shell hidden" data-view="chats">
+      <aside class="nav-rail" aria-label="Основная навигация">
+        <button class="rail-brand" type="button" data-view="chats" aria-label="PinkSasha">PS</button>
+        <nav class="rail-nav">
+          <button class="rail-button active" type="button" data-view="chats" aria-label="Чаты" title="Чаты"><svg><use href="#i-chat"/></svg></button>
+          <button class="rail-button" type="button" data-view="search" aria-label="Поиск" title="Поиск"><svg><use href="#i-search"/></svg></button>
+          <button class="rail-button" type="button" data-view="library" aria-label="Библиотека" title="Библиотека"><svg><use href="#i-bookmark"/></svg></button>
+          <button class="rail-button" type="button" data-view="profile" aria-label="Профиль" title="Профиль"><svg><use href="#i-user"/></svg></button>
+          <button class="rail-button" type="button" data-view="settings" aria-label="Настройки" title="Настройки"><svg><use href="#i-settings"/></svg></button>
+        </nav>
+        <button id="railLogoutBtn" class="rail-button rail-logout" type="button" aria-label="Выйти" title="Выйти"><svg><use href="#i-logout"/></svg></button>
+      </aside>
+
+      <aside class="sidebar">
+        <header class="sidebar-header">
+          <div>
+            <div class="eyebrow">PinkSasha</div>
+            <h2 id="sidebarTitle">Чаты</h2>
+          </div>
+          <div class="header-actions">
+            <button id="refreshBtn" class="icon-btn" type="button" title="Обновить" aria-label="Обновить"><svg><use href="#i-refresh"/></svg></button>
+            <button id="newChatBtn" class="icon-btn accent-button" type="button" title="Новый чат" aria-label="Новый чат"><svg><use href="#i-edit"/></svg></button>
+          </div>
+        </header>
+
+        <section class="sidebar-view" data-view-section="chats">
+          <label class="sidebar-search" aria-label="Поиск по чатам">
+            <svg><use href="#i-search"/></svg>
+            <input id="chatSearch" type="search" placeholder="Поиск" autocomplete="off">
+          </label>
+          <section class="stories-section">
+            <div class="stories-head">
+              <span class="section-title compact">Истории</span>
+              <button id="addStoryBtn" class="story-add-link" type="button">Добавить</button>
+            </div>
+            <div id="storyList" class="story-list"></div>
+          </section>
+          <div class="section-title">Мои чаты</div>
+          <div id="conversationList" class="conversation-list"><div class="empty-small">Чатов пока нет</div></div>
+        </section>
+
+        <section class="sidebar-view hidden" data-view-section="search">
+          <label class="sidebar-search" aria-label="Поиск пользователей">
+            <svg><use href="#i-search"/></svg>
+            <input id="globalUserSearch" type="search" placeholder="Имя пользователя" autocomplete="off">
+          </label>
+          <div class="section-title">Люди</div>
+          <div id="globalUserList" class="conversation-list"><div class="empty-small">Введите имя для поиска</div></div>
+        </section>
+
+        <section class="sidebar-view hidden" data-view-section="library">
+          <p class="view-intro">Сообщения, файлы и общие материалы выбранного чата.</p>
+          <button class="sidebar-tile" type="button" data-library-action="pinned"><span class="tile-icon"><svg><use href="#i-bookmark"/></svg></span><span><b>Избранное</b><small>Закреплённые сообщения</small></span><svg class="tile-chevron"><use href="#i-chevron"/></svg></button>
+          <button class="sidebar-tile" type="button" data-library-action="gallery"><span class="tile-icon"><svg><use href="#i-image"/></svg></span><span><b>Фотографии</b><small>Медиа текущего чата</small></span><svg class="tile-chevron"><use href="#i-chevron"/></svg></button>
+          <button class="sidebar-tile" type="button" data-library-action="calendar"><span class="tile-icon"><svg><use href="#i-calendar"/></svg></span><span><b>Календарь</b><small>Общие события</small></span><svg class="tile-chevron"><use href="#i-chevron"/></svg></button>
+        </section>
+
+        <section class="sidebar-view hidden" data-view-section="profile">
+          <button id="profileBtn" class="profile-summary profile-summary-large" type="button">
+            <span id="currentAvatar" class="avatar avatar-large">P</span>
+            <span class="profile-summary-text"><strong id="currentUsername">Пользователь</strong><span>Открыть профиль</span></span>
+            <svg class="tile-chevron"><use href="#i-chevron"/></svg>
+          </button>
+          <div class="profile-stat-grid"><div><b id="profileChatsCount">0</b><span>Чаты</span></div><div><b id="profileMediaCount">0</b><span>Медиа</span></div></div>
+          <button id="sidebarEditProfileBtn" class="primary full" type="button">Редактировать профиль</button>
+        </section>
+
+        <section class="sidebar-view hidden" data-view-section="settings">
+          <div class="theme-switch-card">
+            <span>Тема</span>
+            <div class="segmented-theme" role="group" aria-label="Тема оформления">
+              <button type="button" data-theme-choice="pink">Розовая</button>
+              <button type="button" data-theme-choice="dark">Чёрная</button>
+            </div>
+          </div>
+          <button class="sidebar-tile" type="button" data-settings-action="account"><span class="tile-icon"><svg><use href="#i-user"/></svg></span><span><b>Аккаунт</b><small>Имя, фото и описание</small></span><svg class="tile-chevron"><use href="#i-chevron"/></svg></button>
+          <button class="sidebar-tile" type="button" data-settings-action="notifications"><span class="tile-icon"><svg><use href="#i-bell"/></svg></span><span><b>Уведомления</b><small id="settingsNotificationStatus">Проверяем поддержку</small></span><svg class="tile-chevron"><use href="#i-chevron"/></svg></button>
+          <button class="sidebar-tile" type="button" data-settings-action="privacy"><span class="tile-icon"><svg><use href="#i-lock"/></svg></span><span><b>Конфиденциальность</b><small>Приватные чаты</small></span><svg class="tile-chevron"><use href="#i-chevron"/></svg></button>
+          <button class="sidebar-tile" type="button" data-settings-action="about"><span class="tile-icon"><svg><use href="#i-info"/></svg></span><span><b>О приложении</b><small>PinkSasha v8</small></span><svg class="tile-chevron"><use href="#i-chevron"/></svg></button>
+          <button id="logoutBtn" class="danger full settings-logout" type="button"><svg><use href="#i-logout"/></svg>Выйти</button>
+        </section>
+      </aside>
+
+      <section class="chat-panel">
+        <div id="emptyChat" class="empty-chat">
+          <div class="empty-mark"><span>PS</span></div>
+          <p class="eyebrow">PinkSasha</p>
+          <h2>Выберите чат</h2>
+          <p>Личная переписка появится здесь.</p>
+          <button class="primary" type="button" data-empty-action="new-chat">Начать разговор</button>
+        </div>
+
+        <div id="activeChat" class="active-chat hidden" data-wallpaper="rose">
+          <header class="chat-header">
+            <button id="backBtn" class="icon-btn mobile-only" type="button" aria-label="Назад"><svg><use href="#i-arrow-left"/></svg></button>
+            <button class="avatar avatar-button" id="chatAvatar" type="button" title="Фото из чата">P</button>
+            <div class="chat-person"><h3 id="chatTitle">Чат</h3><p id="chatSubtitle">личная переписка</p></div>
+            <div class="chat-header-actions">
+              <button id="calendarBtn" class="icon-btn" type="button" title="Общий календарь" aria-label="Общий календарь"><svg><use href="#i-calendar"/></svg></button>
+              <button id="chatSettingsBtn" class="icon-btn chat-settings-btn" type="button" title="Оформление чата" aria-label="Оформление чата"><svg><use href="#i-settings"/></svg></button>
+            </div>
+          </header>
+          <button id="pinnedBanner" class="pinned-banner hidden" type="button">
+            <span class="pinned-icon"><svg><use href="#i-bookmark"/></svg></span>
+            <span class="pinned-copy"><b>Закреплённое сообщение</b><small id="pinnedText"></small></span>
+            <span id="unpinBtn" class="pinned-close" role="button" aria-label="Открепить"><svg><use href="#i-close"/></svg></span>
+          </button>
+          <div id="messageList" class="messages"></div>
+          <button id="scrollBottomBtn" class="scroll-bottom-btn hidden" type="button" aria-label="Вниз"><svg><use href="#i-chevron"/></svg></button>
+
+          <div id="mediaPreview" class="media-preview hidden">
+            <img id="mediaPreviewImage" alt="Предпросмотр фотографии">
+            <div class="media-preview-info"><strong>Фотография готова</strong><span>Добавьте подпись или отправьте без текста</span></div>
+            <button id="removeMediaBtn" class="icon-btn" type="button" title="Убрать фото" aria-label="Убрать фото"><svg><use href="#i-close"/></svg></button>
+          </div>
+          <div id="replyPreview" class="reply-preview hidden">
+            <span class="reply-line"></span><div><b id="replyName">Ответ</b><span id="replyText"></span></div>
+            <button id="cancelReplyBtn" class="reply-close" type="button" aria-label="Отменить ответ"><svg><use href="#i-close"/></svg></button>
+          </div>
+          <div id="attachmentPanel" class="attachment-panel hidden">
+            <button id="photoBtn" type="button"><span><svg><use href="#i-image"/></svg></span><b>Фото</b></button>
+            <button id="voiceBtn" type="button"><span><svg><use href="#i-mic"/></svg></span><b>Голос</b></button>
+            <button id="videoBtn" type="button"><span><svg><use href="#i-video"/></svg></span><b>Видео</b></button>
+          </div>
+          <div id="recordingBar" class="recording-bar hidden">
+            <span id="recordingPulse" class="recording-pulse"></span>
+            <div><b id="recordingLabel">Запись голоса</b><span id="recordingTimer">00:00</span></div>
+            <button id="cancelRecordingBtn" class="ghost" type="button">Отмена</button>
+            <button id="stopRecordingBtn" class="primary" type="button">Отправить</button>
+          </div>
+          <form id="messageForm" class="composer">
+            <button id="attachBtn" class="composer-btn" type="button" title="Вложения" aria-label="Вложения"><svg><use href="#i-paperclip"/></svg></button>
+            <textarea id="messageInput" rows="1" maxlength="2000" placeholder="Сообщение"></textarea>
+            <button class="send-btn" type="submit" title="Отправить" aria-label="Отправить"><svg><use href="#i-send"/></svg></button>
+            <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+          </form>
+        </div>
+
+        <div id="standalonePanel" class="standalone-panel hidden">
+          <section class="standalone-view" data-standalone-view="search">
+            <div class="standalone-mark"><svg><use href="#i-search"/></svg></div><h2>Поиск</h2><p>Найдите пользователя слева и начните личный разговор.</p>
+          </section>
+          <section class="standalone-view hidden" data-standalone-view="library">
+            <header class="standalone-head"><div><p class="eyebrow">PinkSasha</p><h2>Библиотека</h2></div><span id="libraryChatName">Выберите чат</span></header>
+            <div id="libraryContent" class="library-grid"><div class="library-empty"><svg><use href="#i-bookmark"/></svg><b>Здесь будут важные материалы</b><span>Откройте чат, чтобы увидеть закреплённое сообщение и фотографии.</span></div></div>
+          </section>
+          <section class="standalone-view hidden" data-standalone-view="profile">
+            <div class="profile-hero">
+              <div id="profilePageAvatar" class="avatar profile-page-avatar">P</div>
+              <button id="profilePageEditBtn" class="icon-btn profile-edit" type="button" aria-label="Редактировать профиль"><svg><use href="#i-edit"/></svg></button>
+              <h2 id="profilePageUsername">Пользователь</h2><p id="profilePageBio">Личный профиль PinkSasha</p>
+              <span class="online-label">В сети</span>
+            </div>
+            <div class="profile-page-stats"><div><b id="profilePageChats">0</b><span>Чаты</span></div><div><b id="profilePagePhotos">0</b><span>Фото</span></div><div><b id="profilePagePosts">0</b><span>Истории</span></div></div>
+            <div class="profile-page-actions"><button type="button" data-profile-action="library"><svg><use href="#i-bookmark"/></svg><span>Библиотека</span></button><button type="button" data-profile-action="settings"><svg><use href="#i-settings"/></svg><span>Настройки</span></button></div>
+          </section>
+          <section class="standalone-view hidden" data-standalone-view="settings">
+            <header class="standalone-head"><div><p class="eyebrow">PinkSasha</p><h2>Настройки</h2></div></header>
+            <div class="settings-explainer"><div><b>Два характера</b><span>Нежная розовая тема и брутальная чёрная тема. Других оформлений в приложении нет.</span></div><div class="theme-preview"><button type="button" data-theme-choice="pink" aria-label="Розовая тема"></button><button type="button" data-theme-choice="dark" aria-label="Чёрная тема"></button></div></div>
+            <div class="privacy-note"><svg><use href="#i-lock"/></svg><div><b>Приватные разговоры</b><span>Данные аккаунта и сообщений передаются только через ваш подключённый сервер PinkSasha.</span></div></div>
+          </section>
+        </div>
+      </section>
+
+      <nav class="bottom-nav" aria-label="Мобильная навигация">
+        <button class="bottom-nav-button active" type="button" data-view="chats"><svg><use href="#i-chat"/></svg><span>Чаты</span></button>
+        <button class="bottom-nav-button" type="button" data-view="search"><svg><use href="#i-search"/></svg><span>Поиск</span></button>
+        <button class="bottom-nav-button" type="button" data-view="library"><svg><use href="#i-bookmark"/></svg><span>Библиотека</span></button>
+        <button class="bottom-nav-button" type="button" data-view="profile"><svg><use href="#i-user"/></svg><span>Профиль</span></button>
+        <button class="bottom-nav-button" type="button" data-view="settings"><svg><use href="#i-settings"/></svg><span>Настройки</span></button>
+      </nav>
+    </section>
+  </main>
+
+  <dialog id="newChatDialog" class="dialog">
+    <form method="dialog" class="dialog-card">
+      <div class="dialog-head"><div><div class="eyebrow">Новый чат</div><h3>Выберите пользователя</h3></div><button class="icon-btn" value="cancel" type="submit" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button></div>
+      <input id="userSearch" class="search" placeholder="Поиск по имени">
+      <div id="userList" class="user-list"></div>
+    </form>
+  </dialog>
+
+  <dialog id="profileDialog" class="dialog">
+    <div class="dialog-card profile-dialog-card">
+      <div class="dialog-head"><div><div class="eyebrow">PinkSasha</div><h3>Мой профиль</h3></div><button id="closeProfileBtn" class="icon-btn" type="button" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button></div>
+      <div class="profile-avatar-editor">
+        <div id="profileAvatarPreview" class="avatar avatar-large">P</div>
+        <div><button id="chooseAvatarBtn" class="secondary" type="button">Выбрать фотографию</button><p class="hint">JPG, PNG или WEBP</p><input id="avatarInput" type="file" accept="image/jpeg,image/png,image/webp" hidden></div>
+      </div>
+      <label class="field"><span>Имя</span><input id="profileUsername" minlength="3" maxlength="30"></label>
+      <label class="field"><span>О себе</span><textarea id="profileBio" rows="3" maxlength="160" placeholder="Коротко о себе"></textarea></label>
+      <label class="field"><span>Тема приложения</span><select id="profileTheme"><option value="pink">Розовая</option><option value="dark">Чёрная</option></select></label>
+      <section class="notification-card"><div><strong>Уведомления</strong><p id="notificationStatus" class="hint">Проверяем поддержку</p></div><button id="notificationBtn" class="secondary" type="button">Включить</button></section>
+      <p class="ios-note">На iPhone откройте сайт в Safari, добавьте его на экран «Домой», затем включите уведомления в приложении.</p>
+      <button id="saveProfileBtn" class="primary full" type="button">Сохранить профиль</button>
+    </div>
+  </dialog>
+
+  <dialog id="storyCreateDialog" class="dialog">
+    <div class="dialog-card">
+      <div class="dialog-head"><div><div class="eyebrow">Новая история</div><h3>Доступна 24 часа</h3></div><button id="closeStoryCreateBtn" class="icon-btn" type="button" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button></div>
+      <button id="chooseStoryPhotoBtn" class="story-photo-picker" type="button"><img id="storyCreatePreview" class="hidden" alt="Предпросмотр истории"><span id="storyCreatePlaceholder"><svg><use href="#i-camera"/></svg><b>Выбрать фотографию</b></span></button>
+      <input id="storyPhotoInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+      <label class="field"><span>Подпись</span><textarea id="storyCaption" rows="2" maxlength="160" placeholder="Что происходит?"></textarea></label>
+      <button id="publishStoryBtn" class="primary full" type="button">Опубликовать историю</button>
+    </div>
+  </dialog>
+
+  <dialog id="storyViewerDialog" class="story-viewer-dialog">
+    <div class="story-viewer">
+      <div class="story-progress"><span id="storyProgressBar"></span></div>
+      <header class="story-viewer-head"><div id="storyViewerAvatar" class="avatar avatar-small">P</div><div><strong id="storyViewerName">История</strong><span id="storyViewerTime"></span></div><button id="deleteStoryBtn" class="story-head-btn hidden" type="button">Удалить</button><button id="closeStoryViewerBtn" class="story-head-btn" type="button">Закрыть</button></header>
+      <button id="storyPrevBtn" class="story-nav prev" type="button" aria-label="Предыдущая история"></button><img id="storyViewerImage" alt="История"><button id="storyNextBtn" class="story-nav next" type="button" aria-label="Следующая история"></button>
+      <div class="story-caption-wrap"><p id="storyViewerCaption"></p><button id="storyViewsBtn" class="story-views hidden" type="button"></button></div>
+    </div>
+  </dialog>
+
+  <dialog id="storyViewersDialog" class="dialog small-dialog"><div class="dialog-card"><div class="dialog-head"><h3>Просмотры</h3><button id="closeStoryViewersBtn" class="icon-btn" type="button" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button></div><div id="storyViewersList" class="user-list"></div></div></dialog>
+
+  <dialog id="chatBackgroundDialog" class="dialog">
+    <div class="dialog-card wallpaper-dialog-card">
+      <div class="dialog-head"><div><div class="eyebrow">Оформление чата</div><h3>Фон переписки</h3></div><button id="closeChatBackgroundBtn" class="icon-btn" type="button" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button></div>
+      <p class="wallpaper-help">Фон будет одинаковым у обоих участников чата.</p>
+      <div id="wallpaperGrid" class="wallpaper-grid"><button class="wallpaper-option wallpaper-rose" type="button" data-wallpaper="rose"><span></span><b>Розовый</b></button><button class="wallpaper-option wallpaper-midnight" type="button" data-wallpaper="midnight"><span></span><b>Чёрный</b></button></div>
+      <button id="chooseChatWallpaperBtn" class="secondary full wallpaper-upload" type="button">Выбрать фотографию</button><input id="chatWallpaperInput" type="file" accept="image/jpeg,image/png,image/webp" hidden><p id="wallpaperStatus" class="hint center"></p>
+    </div>
+  </dialog>
+
+  <dialog id="messageMenuDialog" class="dialog small-dialog">
+    <div class="dialog-card message-actions"><h3>Сообщение</h3>
+      <button id="replyMessageBtn" class="secondary full" type="button"><svg><use href="#i-reply"/></svg>Ответить</button>
+      <button id="pinMessageBtn" class="secondary full" type="button"><svg><use href="#i-bookmark"/></svg><span id="pinMessageLabel">Закрепить</span></button>
+      <button id="editMessageBtn" class="secondary full" type="button"><svg><use href="#i-edit"/></svg>Редактировать</button>
+      <button id="deleteMessageBtn" class="danger full" type="button"><svg><use href="#i-trash"/></svg>Удалить</button>
+      <button id="closeMessageMenuBtn" class="ghost full" type="button">Закрыть</button>
+    </div>
+  </dialog>
+
+  <dialog id="editMessageDialog" class="dialog small-dialog"><div class="dialog-card"><h3>Редактировать сообщение</h3><textarea id="editMessageInput" class="dialog-textarea" rows="4" maxlength="2000"></textarea><button id="saveEditedMessageBtn" class="primary full" type="button">Сохранить</button><button id="cancelEditMessageBtn" class="ghost full" type="button">Отмена</button></div></dialog>
+
+  <dialog id="calendarDialog" class="dialog calendar-dialog">
+    <div class="calendar-shell">
+      <header class="calendar-head"><button id="calendarCloseBtn" class="icon-btn" type="button" aria-label="Закрыть"><svg><use href="#i-arrow-left"/></svg></button><div><div class="eyebrow">Общий календарь</div><h3 id="calendarTitle">Календарь</h3></div><div class="calendar-nav"><button id="calendarPrevBtn" class="icon-btn" type="button" aria-label="Предыдущий месяц"><svg><use href="#i-arrow-left"/></svg></button><button id="calendarTodayBtn" class="secondary" type="button">Сегодня</button><button id="calendarNextBtn" class="icon-btn" type="button" aria-label="Следующий месяц"><svg><use href="#i-chevron"/></svg></button></div></header>
+      <div class="calendar-layout"><section class="calendar-main"><div class="calendar-weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div id="calendarGrid" class="calendar-grid"></div></section><aside class="calendar-details"><h4 id="selectedCalendarDate">Выберите дату</h4><div id="calendarEvents" class="calendar-events"></div><form id="calendarEventForm" class="calendar-event-form"><label class="field"><span>Событие</span><input id="calendarEventTitle" maxlength="120" placeholder="Например: важная встреча"></label><label class="field"><span>Описание</span><textarea id="calendarEventNote" rows="3" maxlength="1000" placeholder="Подробности"></textarea></label><label class="field"><span>Уровень</span><select id="calendarEventLevel"><option value="red">Важное</option><option value="blue">Среднее</option><option value="green">Не забыть</option></select></label><button class="primary full" type="submit">Добавить событие</button></form></aside></div>
+    </div>
+  </dialog>
+
+  <dialog id="chatGalleryDialog" class="dialog gallery-dialog"><div class="dialog-card gallery-card"><div class="dialog-head"><div><div class="eyebrow">Медиа чата</div><h3 id="galleryTitle">Фотографии</h3></div><button id="closeGalleryBtn" class="icon-btn" type="button" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button></div><div id="chatGalleryGrid" class="chat-gallery-grid"><div class="empty-small">Загрузка</div></div></div></dialog>
+
+  <div id="videoCaptureOverlay" class="video-capture-overlay hidden"><div class="video-capture-card"><video id="videoCapturePreview" autoplay muted playsinline></video><div class="video-record-status"><span class="recording-pulse"></span><b>Видеосообщение</b><span id="videoRecordingTimer">00:00</span></div><div class="video-record-actions"><button id="cancelVideoRecordingBtn" class="ghost" type="button">Отмена</button><button id="stopVideoRecordingBtn" class="primary" type="button">Отправить</button></div></div></div>
+  <dialog id="imageDialog" class="image-dialog"><button id="closeImageDialogBtn" class="image-close" type="button" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button><img id="imageDialogPhoto" alt="Фотография"></dialog>
+
+  <script src="./vendor/supabase.js?v=2.112.1"></script>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
